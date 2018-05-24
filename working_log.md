@@ -86,3 +86,19 @@ rosrun ORB_SLAM2 MonoAR ORB_SLAM2/Vocabulary/ORBvoc.txt xtion/xtion.yaml
 ```
 rosrun octomap_server octomap_server_node
 ```
+### Frequency
+
+- On computer .44 
+  - ORB-SLAM2: 15hz-20hz (depends on feature points extracted)
+  - ORB-SLAM2 + octomap + rviz: 5.5hz - 10 hz
+
+### Create multiple git account
+
+- [Link](https://code.tutsplus.com/tutorials/quick-tip-how-to-work-with-github-and-multiple-accounts--net-22574)
+- Install ros kinetic on machine demo
+- local install: 
+
+```
+cmake -DCMAKE_INSTALL_PREFIX=/home/interns/xuan/
+```
+
