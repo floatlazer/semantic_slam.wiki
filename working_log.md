@@ -102,3 +102,10 @@ rosrun octomap_server octomap_server_node
 cmake -DCMAKE_INSTALL_PREFIX=/home/interns/xuan/
 ```
 
+##Mai 25
+
+- Try to use ORB-SLAM RGB-D to resolve scale problem
+- Try to use RGB-color in octomap
+- Try to do semantic segmentation based on single image 
+- Should use depth_registered to match color information
+- ros rgbd-slam
