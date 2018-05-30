@@ -109,3 +109,18 @@ cmake -DCMAKE_INSTALL_PREFIX=/home/interns/xuan/
 - Try to do semantic segmentation based on single image 
 - Should use depth_registered to match color information
 - ros rgbd-slam
+
+## Mai 29
+
+- Catkin for ORB_SLAM2 works, fix bug of not finding libORB_SLAM.so [pull request](https://github.com/raulmur/ORB_SLAM2/pull/2)
+
+- remap topic
+
+  ```
+  <remap from="topic1" to="topic2">
+  ```
+
+## Mai 30
+
+- Custom Octomap node works.
+- Need to set parameters and enable open mp to achieve real time performance.
