@@ -124,3 +124,99 @@ cmake -DCMAKE_INSTALL_PREFIX=/home/interns/xuan/
 
 - Custom Octomap node works.
 - Need to set parameters and enable open mp to achieve real time performance.
+
+## Mai 31
+
+### CPU percentage
+
+- orb_slam2  ~2 cpu core
+- openni2 ~ 1 cpu core
+- rviz ~ 1 cpu core
+
+### octomap insertion
+
+307200 points per frame
+
+- resolution 2cm, range 5m ~ 20s
+- resolution 2cm, range 2m ~ 10s
+- resolution 2 cm, range 10m ~30s
+- resolution 5cm, range 10, ~8s
+- Speed up insert cloud point [mail list](https://groups.google.com/forum/#!topic/octomap/rsD2tPs-6tc), [mail List](https://groups.google.com/forum/#!topic/octomap/mqQVoX7k2Uo)
+
+### Voxel filter
+
+- Voxel Filter 5cm, ~18000 points after filter, 5cm resolution, range 10 m, insertion ~ 1.1s
+- Voxel Filter 2cm, depends a lot on distance. Long distance ~ 60000 points, ~ 15s. Short distance ~ 15000 points, ~1.5s.
+
+## Juin 1
+
+- xtion pro live: 0.8 - 3.5m [specifications](https://www.asus.com/3D-Sensor/Xtion_PRO_LIVE/specifications/)
+- Octomap insertion, 3.5m ~ 7s
+- Tested openmp with octomap, no improvement seen, use 4 core instead, abandoned
+
+## Juin 4
+
+### Facts
+
+- octomap insertion takes 7 with a range 3.5m at 2cm resolution with 15000 points.
+- message passing of ROS to rviz takes 1s.
+
+### Possibilities to accelerate octomap generation and visualization
+
+- A GPU version of octomap
+- Homemade GUI in the place of rviz, message passing takes 1 s
+- Down sample point cloud
+  - Lower resolution
+  - Different resolution at different distance (Difficult to implement with octomap)
+  - Less point cloud density at large distance (Discret visualization)
+- Do visualization in a lower frequency (every 10s ?, bad for demo)
+- Incremental map visualization (with rviz max at 1fps)
+- Put visualization in a seperate thread 
+- Don't use ray casting (Cannot clear free space)
+- Do ray casting only in a limited range
+
+### Solution
+
+- Move far points to raycast range then do voxel filter(by octomap)
+- 2m 2cm  raycast ~1hz
+- 3.5m 2cm raycast ~0.3hz
+
+### Get pytorch version
+
+```python
+import torch
+print(torch.__version__)
+```
+
+## Juin 5
+
+PASCAL2012 
+
+- username: XuanZ
+- mdp: pre2018
+
+PSPNet
+
+## Juin 6
+
+ADE20K dataset: unlimited vocabulary, objects & parts
+
+## Juin 11
+
+PSPNet inference at 473x473: 0.43s per frame
+
+## Juin 12
+
+FCN8s inference at 480x640: 0.72s per frame
+
+Register color:
+
+https://www.codefull.org/2016/03/align-depth-and-color-frames-depth-and-rgb-registration/
+
+pcl python
+
+camera intrinsic: ksimek.github.io/2013/08/13/intrinsic
+
+ROS subscriber delay:  https://answers.ros.org/question/50112/unexpected-delay-in-rospy-subscriber/
+
+Increase buffer size of subscriber
