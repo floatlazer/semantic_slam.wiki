@@ -220,3 +220,20 @@ camera intrinsic: ksimek.github.io/2013/08/13/intrinsic
 ROS subscriber delay:  https://answers.ros.org/question/50112/unexpected-delay-in-rospy-subscriber/
 
 Increase buffer size of subscriber
+
+## Juin 15
+
+Fixed point cloud converting efficiency problem
+
+- For loop takes 0.7 s per 640x480 frame
+- Vectorization of points data: using x.view('<f') to convert np array rows, takes 0.01s
+
+Fixed converting to ros point cloud too slow problem
+- x.tolist() ~0.15s,  x.tobytes ~ 0.30s. Too slow
+- Solution: using cloud_data = np.getbuffer(pcl)[:]  ~0.01s (possibly because of in place operation)
+
+Fixed new publishing pcl too slow problem
+
+- Should convert directly to bytes before sending. Send data as list takes 0.6s. Send data as bytes takes ~0.01s
+
+Overall fps : 30s :+1: :+1: :+1: 
