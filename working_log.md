@@ -148,13 +148,13 @@ cmake -DCMAKE_INSTALL_PREFIX=/home/interns/xuan/
 - Voxel Filter 5cm, ~18000 points after filter, 5cm resolution, range 10 m, insertion ~ 1.1s
 - Voxel Filter 2cm, depends a lot on distance. Long distance ~ 60000 points, ~ 15s. Short distance ~ 15000 points, ~1.5s.
 
-## Juin 1
+## June 1
 
 - xtion pro live: 0.8 - 3.5m [specifications](https://www.asus.com/3D-Sensor/Xtion_PRO_LIVE/specifications/)
 - Octomap insertion, 3.5m ~ 7s
 - Tested openmp with octomap, no improvement seen, use 4 core instead, abandoned
 
-## Juin 4
+## June 4
 
 ### Facts
 
@@ -188,7 +188,7 @@ import torch
 print(torch.__version__)
 ```
 
-## Juin 5
+## June 5
 
 PASCAL2012 
 
@@ -197,17 +197,17 @@ PASCAL2012
 
 PSPNet
 
-## Juin 6
+## June 6
 
 ADE20K dataset: unlimited vocabulary, objects & parts
 
-## Juin 11
+## June 11
 
 PSPNet inference at 473x473: 0.43s per frame
 
-## Juin 12
+## June 12
 
-FCN8s inference at 480x640: 0.72s per frame
+FCN8s inference at 480x640: 0.4s per frame
 
 Register color:
 
@@ -221,7 +221,7 @@ ROS subscriber delay:  https://answers.ros.org/question/50112/unexpected-delay-i
 
 Increase buffer size of subscriber
 
-## Juin 15
+## June 15
 
 Fixed point cloud converting efficiency problem
 
@@ -237,3 +237,17 @@ Fixed new publishing pcl too slow problem
 - Should convert directly to bytes before sending. Send data as list takes 0.6s. Send data as bytes takes ~0.01s
 
 Overall fps : 30s :+1: :+1: :+1: 
+
+## June 18
+
+### Choice for seg CNN
+
+- ICNet: 
+  - good: accurate, 30fps on 1024x2048
+  - bad: designed for high resolution image, net is complicate
+- SegNet
+  - good: architecture is clear
+  - bad: not fast enough, accuracy 
+- ENet
+  - good: very fast
+  - bad: accuracy
