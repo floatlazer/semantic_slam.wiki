@@ -251,3 +251,113 @@ Overall fps : 30s :+1: :+1: :+1:
 - ENet
   - good: very fast
   - bad: accuracy
+
+## June 19
+
+SegNet: loss cannot go below than ~0.9
+
+##June 20
+
+- Fine tune PSPNet 50 on SUNRGBD, pretrained on ade20k
+
+- Input size 473x473, batch size 4
+
+- Try first to overfit a small dataset (40 images)
+
+  - loss droped to 0.3 after 24 epochs. 
+
+- ros + PSPNet 50 on 473x473: ~3hz (0.26 for inference) on 321x321 ~7hz (0.12 for inference)
+
+- start fine tuning
+
+  - image size 321x321
+  - batch size 10
+  - learning rate 0.001
+  - epoch 50 (shall not needed)
+  - training: 5200
+  - validation: 5000
+  - ~18:30
+
+  
+
+- about input size: https://github.com/hszhao/PSPNet/issues/15
+
+## June 21
+
+Training result:
+
+- 36 epochs
+
+- Overfitting after 13 epoch
+  - train loss: 0.457
+  - FreqW acc: 0.489
+  - Overall Acc: 0.644
+  - Mean Acc: 0.439
+  - Mean IoU: 0.317
+
+Migrate to pytorch 0.4.0
+
+```sh
+screen -S xuan_train
+ctrl a + d
+screen -r xuan_train
+exit
+```
+
+## June 25
+
+Train result of the weekend
+
+- train PSPNet 5285, val 5000, batch size 2 on one GPU
+
+- 21 epochs 1h50 / epoch
+- learning rate 0.001 for first 12 epochs, 0.0001 for later 9,
+- best model on 19 epoch (val mIoU 0.248)
+- overfitting after 10 epochs
+- mean IoU: train 0.417, val: 0.24
+
+## June 26
+
+Train result:
+
+- train PSPNet 1000, val 1000, image size321x321
+  - SGD, lr 0.001, weight decay 0.001
+  - overfiting after ~8 epochs. Mean IoU go up slowly after. reach mIoU 0.268
+- train 5285, val 5000 on same settings
+  - overfiting after ~3 epochs. Mean IoU reached 33.6
+- Try to augment weight decay
+- ***BUG of requires_grad: I was actually fine tuning all net work ...***
+
+## June 27
+
+Training PSPNet result of june 26:
+
+- fine tuning final convolutional layer + final classifier
+
+- train 5285 val 5050 batch size 16, image size 321x321
+- use scheduler lr = lr *0.95 ^ epoch
+- Still overfiting, best val mIoU 0.30 at epoch 6
+
+ros reindex packages after catkin_make:
+
+```sh
+rospack profile
+```
+
+Make seg_cnn into a ros package
+
+Clean code and files
+
+## June 28
+
+Training PSPNet, resulat of june 27:
+
+- Train all network, try increase weight decay to 0.005 (old value 0.001), not working
+- 321x321
+- All dataset
+
+Fix batchNorm2d layers and fine tune the whole network, no improvement seen on 1k train-val
+
+Camera use hardware registration. Quality improved a lot.
+
+Tested semantic segmentation 3D reconstruction
