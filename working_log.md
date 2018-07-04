@@ -361,3 +361,48 @@ Fix batchNorm2d layers and fine tune the whole network, no improvement seen on 1
 Camera use hardware registration. Quality improved a lot.
 
 Tested semantic segmentation 3D reconstruction
+## June 29
+
+***model.eval() DON'T freeze paremeters, should use requires_grad=False to prevent param update***
+
+I actually was also training the batchNorm2d layers... Just  didn't estime the mean and variance...
+
+Let's try it again.
+
+Add doxygen style comments for octomap generator
+
+## July 2
+
+Training result of weekend:
+
+All dataset, freeze bn, res101, no improvement seen
+
+Semantic label fusion:
+
+- Recursive Bayesian udate:
+  - pros: optimal for estimation
+  - cons: cost too much memory, dont scale well with number of semantic classes
+- Keep only the best label and its confidence
+
+## July 3
+
+Add SemanticOctree class to keep track of color confidence.
+
+Color updating:
+
+- Same color: average the confidence
+- Different color
+  - Less confident: keep old color, reduce confidence by multiplying 0.9
+  - More confident: update color and confidence
+
+Tried freeze bn layers and train on SUNRGBD 473x473. No improvement val mIoU ~33% after 7 or 8 epochs
+
+## July 4
+
+TODO:
+
+- Bayesian Fusion
+- Publish semantic color image
+- Use ADE20K trained model
+- Depth prediction
+- Color depth synchronization
