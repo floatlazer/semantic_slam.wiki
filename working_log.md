@@ -406,3 +406,63 @@ TODO:
 - Use ADE20K trained model
 - Depth prediction
 - Color depth synchronization
+
+## July 6
+
+Peudo code for selective recursive bayesian update:
+
+```python
+Current: L_k: set of labels, others_k, mesure P_k
+New: L_k+1, others_k+1, mesure P_k+1
+
+if L_k == L_k+1:
+	do nothing
+else:
+	for label in L_k not in L_k+1, ordered by P_k(label):
+		Add label into L_k+1
+		P_k+1(label) = alpha * P_k+1(others_k+1) # Asign probabilty of new label as a 													   portion of others probability. e.g. 													   alpha = 0.8
+		P_k+1(others_k+1) -= P_k+1(label) # Update others probability
+	# Same thing for the other L_k
+	for label in L_k+1 not in L_k, ordered by P_k+1(label):
+		Add label into L_k
+		P_k(label) = alpha * P_k(others_k)
+		P_k(others_k) -= P_k(label)
+# Now L_k and L_k+1 have the same elements
+L_update, others_update = Bayesian_fusion({L_k, others_k}, {L_k+1, others_k+1})
+Keep N first elements in L_update, put others into others_update
+```
+
+## July 9
+
+Training for July 06:
+
+- Image size 473x473
+- Whole dataset
+- With scheduler 0.9 ** epoch
+- mIoU 0.313
+
+PointSemantic
+
+```c++
+xyz float[4]
+rgb float
+semantic_color[3] float[4]
+confidence[3] float[4]
+```
+
+ ## July 13
+
+Finish Bayesian fusion. 
+
+Compile old rgb version with same code.
+
+Add service to toggle semantic color.
+
+### July 16
+
+TODO:
+
+-  Launch file
+- Color depth synchronization
+- Depth prediction ???
+- Inner node of semantic octree
